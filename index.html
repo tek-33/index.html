@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Olympus Eternal — Greek Deities</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=DM+Serif+Display&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070709;
+            --gold: #f3de9b;
+            --muted: #e3d5b6;
+            --accent: #c9a84a;
+            --shadow: rgba(212, 175, 55, 0.25);
+            --marble: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            --card-dark: linear-gradient(180deg, #12121a 0%, #0f0f15 100%);
+            --glass: rgba(255, 255, 255, 0.03);
+            --greek-key: #2b2b2f;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: 'DM Serif Display', serif;
+            background: radial-gradient(1200px 600px at 10% 10%, rgba(255, 255, 255, 0.02), transparent), radial-gradient(800px 400px at 90% 80%, rgba(200, 160, 80, 0.02), transparent), var(--bg);
+            color: var(--gold);
+            overflow-x: hidden;
+        }
+
+        header {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            background-image: url('https://images.unsplash.com/photo-1582582494700-10e8b121d10b?auto=format&fit=crop&w=2100&q=80'), var(--marble);
+            background-size: cover, auto;
+            background-position: center;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(7, 7, 9, 0.65), rgba(7, 7, 9, 0.45));
+            z-index: 1;
+        }
+
+        .greek-ribbon {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 56px;
+            z-index: 5;
+            pointer-events: none;
+            background-repeat: repeat-x;
+            background-size: auto 56px;
+            opacity: 0.95;
+            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.6));
+        }
+
+        .greek-ribbon.top {
+            top: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 20"><rect width="100%" height="100%" fill="%232b2b2f"/><path d="M0 10 H14 L10 2 H24" fill="none" stroke="%23f3de9b" stroke-width="1.1"/></svg>');
+        }
+
+        .greek-ribbon.bottom {
+            bottom: 0;
+            transform: translateY(16px);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 20"><rect width="100%" height="100%" fill="%232b2b2f"/><path d="M0 10 H14 L10 2 H24" fill="none" stroke="%23f3de9b" stroke-width="1.1"/></svg>');
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            padding: 28px;
+            animation: fadeIn 900ms ease both;
+        }
+
+        .hero-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 900;
+            font-size: 4.2rem;
+            margin: 0 0 8px;
+            color: var(--gold);
+            letter-spacing: 1px;
+            text-shadow: 0 6px 28px rgba(255, 215, 130, 0.12), 0 1px 1px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-desc {
+            color: #e9dcc3;
+            font-size: 1.25rem;
+            margin: 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .column-overlay {
+            position: absolute;
+            top: 10%;
+            left: 6%;
+            width: 160px;
+            height: 80%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+            border-left: 6px solid rgba(255, 255, 255, 0.02);
+            border-right: 6px solid rgba(255, 255, 255, 0.01);
+            transform: skewX(-6deg);
+            z-index: 1;
+            opacity: 0.12;
+            pointer-events: none;
+            border-radius: 6px;
+        }
+
+        .column-overlay.right {
+            left: auto;
+            right: 6%;
+            transform: skewX(6deg);
+            opacity: 0.09;
+        }
+
+        @keyframes fadeIn {
+            from {
+                transform: translateY(12px);
+                opacity: 0
+            }
+
+            to {
+                transform: none;
+                opacity: 1
+            }
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            padding: 48px 28px;
+            max-width: 1200px;
+            margin: -80px auto 80px;
+            perspective: 1200px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .card-link {
+            display: block;
+            background: var(--card-dark);
+            border-radius: 18px;
+            padding: 22px;
+            border: 2px solid rgba(212, 175, 55, 0.14);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.65), 0 0 60px rgba(0, 0, 0, 0.35);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 240ms cubic-bezier(.2, .8, .2, 1), box-shadow 300ms;
+            min-height: 160px;
+            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.02)), radial-gradient(600px 200px at 10% 20%, rgba(255, 255, 255, 0.015), transparent);
+        }
+
+        .card-link .card-deco {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.01) 0%, transparent 30%);
+            mix-blend-mode: overlay;
+        }
+
+        .card-link h3 {
+            margin: 0 0 8px;
+            font-size: 1.5rem;
+            color: var(--gold);
+            z-index: 2;
+            position: relative;
+        }
+
+        .card-link p {
+            margin: 0;
+            color: #e3d5b6;
+            z-index: 2;
+            position: relative;
+        }
+
+        .card-link::after {
+            content: "";
+            position: absolute;
+            inset: 6px;
+            border-radius: 14px;
+            padding: 10px;
+            pointer-events: none;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.01), rgba(0, 0, 0, 0.01));
+            box-shadow: inset 0 0 0 2px rgba(212, 175, 55, 0.06);
+            z-index: 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #bfb391;
+            padding: 30px 12px;
+            opacity: 0.9;
+        }
+
+        .particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            opacity: 0.9;
+            pointer-events: none;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+            transform: translate(-50%, -50%) scale(1);
+            transition: transform 1.1s cubic-bezier(.15, .8, .25, 1), opacity 1.1s;
+            will-change: transform, opacity;
+            z-index: 6;
+            mix-blend-mode: screen;
+        }
+
+        .effect-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @media (max-width:720px) {
+            .hero-title {
+                font-size: 2.4rem
+            }
+
+            .cards {
+                margin-top: 24px;
+                padding: 28px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER / FRONT COVER ========== -->
+    <header>
+        <div class="hero-content">
+            <h1 class="hero-title">Olympus Dieties</h1>
+            <p class="hero-desc">พบกับเทพปกรณัมกรีกและเรื่องราวแห่ง Olympus</p>
+            <div class="column-overlay"></div>
+            <div class="column-overlay right"></div>
+    </header>
+
+    <!-- ========== CARDS SECTION ========== -->
+    <div class="cards" id="cards-section">
+        <a href="https://sites.google.com/snr.ac.th/warunya-604-37/home" class="card-link main"
+            onclick="goLink(event,this.href)">
+            <div class="card-deco"></div>
+            <h3>🏛 Intro Greek Mythology</h3>
+            <p>ข้อมูลรวมเกี่ยวกับเทพปกรณัมกรีกทั้งหมด</p>
+        </a>
+
+        <a href="https://sites.google.com/snr.ac.th/warunya-604-37/zeus" class="card-link zeus"
+            onclick="goLink(event,this.href)">
+            <div class="card-deco"></div>
+            <h3>⚡ Zeus</h3>
+            <p>มหาเทพผู้ควบคุมท้องฟ้า สายฟ้า และความยุติธรรม</p>
+            <canvas class="effect-canvas"></canvas>
+        </a>
+
+        <a href="https://sites.google.com/snr.ac.th/warunya-604-37/poseidon" class="card-link poseidon"
+            onclick="goLink(event,this.href)">
+            <div class="card-deco"></div>
+            <h3>🌊 Poseidon</h3>
+            <p>เทพผู้ครองมหาสมุทรและแผ่นดินไหว</p>
+            <canvas class="effect-canvas"></canvas>
+        </a>
+
+        <a href="https://sites.google.com/snr.ac.th/warunya-604-37/hades" class="card-link hades"
+            onclick="goLink(event,this.href)">
+            <div class="card-deco"></div>
+            <h3>🔥 Hades</h3>
+            <p>เจ้าแห่งยมโลกและความตาย</p>
+            <canvas class="effect-canvas"></canvas>
+        </a>
+
+        <a href="https://sites.google.com/snr.ac.th/warunya-604-37/athena" class="card-link athena"
+            onclick="goLink(event,this.href)">
+            <div class="card-deco"></div>
+            <h3>🦉 Athena</h3>
+            <p>เทพีแห่งปัญญาและยุทธศาสตร์</p>
+            <canvas class="effect-canvas"></canvas>
+        </a>
+    </div>
+
+</html>
+<footer>© 2025 Olympus Eternal — Greek Divine Theme</footer>
+
+<script>
+    function goLink(e, url) { e.preventDefault(); document.body.style.transition = 'opacity 360ms ease'; document.body.style.opacity = 0; setTimeout(() => window.location = url, 380); }
+
+    window.addEventListener('DOMContentLoaded', () => { setTimeout(() => { const cards = document.getElementById('cards-section'); if (cards) cards.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 650); });
+
+    const colors = { zeus: 'rgba(255,215,0,0.95)', poseidon: 'rgba(28,163,236,0.9)', hades: 'rgba(255,90,0,0.92)', athena: 'rgba(255,245,160,0.95)' };
+
+    document.querySelectorAll('.card-link').forEach(card => {
+        card.addEventListener('mousemove', e => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+            const rx = (x / rect.width) * 18;
+            const ry = (y / rect.height) * -10;
+            card.style.transform = `rotateY(${rx}deg) rotateX(${ry}deg) scale(1.03)`;
+            card.style.boxShadow = '0 18px 60px rgba(0,0,0,0.6), 0 0 90px rgba(0,0,0,0.4)';
+            for (let i = 0; i < (Math.random() < 0.6 ? 1 : 2); i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.style.left = (e.clientX - rect.left) + 'px';
+                p.style.top = (e.clientY - rect.top) + 'px';
+                p.style.width = (6 + Math.random() * 8) + 'px';
+                p.style.height = p.style.width;
+                if (card.classList.contains('zeus')) p.style.background = colors.zeus;
+                if (card.classList.contains('poseidon')) p.style.background = colors.poseidon;
+                if (card.classList.contains('hades')) p.style.background = colors.hades;
+                if (card.classList.contains('athena')) p.style.background = colors.athena;
+                p.style.opacity = 0.95;
+                p.style.transform = `translate(-50%,-50%) scale(${0.6 + Math.random() * 1.2})`;
+                card.appendChild(p);
+                requestAnimationFrame(() => {
+                    const tx = (Math.random() - 0.5) * 140;
+                    const ty = -(40 + Math.random() * 60);
+                    p.style.transform = `translate(${tx}px,${ty}px) scale(${0.2 + Math.random() * 0.8})`;
+                    p.style.opacity = 0;
+                });
+                setTimeout(() => { p.remove(); }, 1200 + Math.random() * 600);
+            }
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = 'rotateY(0) rotateX(0) scale(1)'; card.style.boxShadow = ''; });
+    });
+
+    function fitCanvasToEl(canvas) {
+        const dpr = window.devicePixelRatio || 1;
+        const w = Math.max(1, canvas.offsetWidth);
+        const h = Math.max(1, canvas.offsetHeight);
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+            canvas.width = Math.floor(w * dpr);
+            canvas.height = Math.floor(h * dpr);
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+        }
+        const ctx = canvas.getContext('2d');
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        return ctx;
+    }
+
+    // ========== Zeus ==========
+    function initZeus(canvas) {
+        const ctx = fitCanvasToEl(canvas);
+        let lastFlash = 0;
+        function branch(x, y, len, angle, depth) {
+            if (len < 6 || depth > 5) return;
+            const nx = x + Math.cos(angle) * len;
+            const ny = y + Math.sin(angle) * len;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(nx, ny);
+            ctx.stroke();
+            if (Math.random() < 0.3) {
+                const ang = angle + (Math.random() - 0.5) * 1.2;
+                branch(nx, ny, len * (0.6 + Math.random() * 0.15), ang, depth + 1);
+            }
+            branch(nx, ny, len * (0.78 + Math.random() * 0.12), angle + (Math.random() - 0.5) * 0.6, depth + 1);
+        }
+        function lightningFrame() {
+            const ctxLocal = fitCanvasToEl(canvas);
+            ctxLocal.clearRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < 0.015 && Date.now() - lastFlash > 300) {
+                lastFlash = Date.now();
+                const startX = Math.random() * (canvas.offsetWidth * 0.9) + canvas.offsetWidth * 0.05;
+                ctxLocal.save();
+                ctxLocal.shadowColor = 'rgba(255,230,150,0.16)';
+                ctxLocal.shadowBlur = 22;
+                ctxLocal.lineWidth = 6 + Math.random() * 3;
+                ctxLocal.strokeStyle = 'rgba(255,235,130,0.95)';
+                branch(startX, 0, canvas.offsetHeight * 0.12, Math.PI / 2 + (Math.random() - 0.5) * 0.3, 0);
+                ctxLocal.restore();
+                ctxLocal.save();
+                ctxLocal.shadowBlur = 16;
+                ctxLocal.lineWidth = 2;
+                ctxLocal.strokeStyle = 'rgba(255,245,180,1)';
+                branch(startX + (Math.random() - 0.5) * 16, 0, canvas.offsetHeight * 0.12, Math.PI / 2 + (Math.random() - 0.5) * 0.35, 0);
+                ctxLocal.restore();
+                const flashAlpha = 0.18 + Math.random() * 0.18;
+                ctxLocal.fillStyle = `rgba(255,240,200,${flashAlpha})`;
+                ctxLocal.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            ctxLocal.globalCompositeOperation = 'lighter';
+            ctxLocal.fillStyle = 'rgba(255,215,90,0.02)';
+            ctxLocal.fillRect(0, 0, canvas.width, canvas.height);
+            ctxLocal.globalCompositeOperation = 'source-over';
+            requestAnimationFrame(lightningFrame);
+        }
+        lightningFrame();
+        window.addEventListener('resize', () => fitCanvasToEl(canvas));
+    }
+
+    // ========== Poseidon ==========
+    function initPoseidon(canvas) {
+        const ctx = fitCanvasToEl(canvas);
+        function draw(t) {
+            const ctxLocal = fitCanvasToEl(canvas);
+            const W = canvas.width, H = canvas.height;
+            ctxLocal.save();
+            ctxLocal.clearRect(0, 0, W, H);
+            const ocean = ctxLocal.createLinearGradient(0, 0, 0, H);
+            ocean.addColorStop(0, "#0a2d59");
+            ocean.addColorStop(0.4, "#0c3e78");
+            ocean.addColorStop(1, "#074a8b");
+            ctxLocal.fillStyle = ocean;
+            ctxLocal.fillRect(0, 0, W, H);
+            for (let i = 0; i < 5; i++) {
+                let y = H * 0.55 + Math.sin(t * 0.002 + i * 1.2) * 20;
+                ctxLocal.beginPath();
+                ctxLocal.moveTo(0, y);
+                for (let x = 0; x <= W; x += 20) {
+                    let wave = Math.sin(x * 0.01 + t * 0.004 + i) * 25;
+                    ctxLocal.lineTo(x, y + wave);
+                }
+                const waveGrad = ctxLocal.createLinearGradient(0, y - 40, 0, y + 40);
+                waveGrad.addColorStop(0, "rgba(180,230,255,0.3)");
+                waveGrad.addColorStop(0.5, "rgba(120,180,255,0.4)");
+                waveGrad.addColorStop(1, "rgba(0,0,0,0)");
+                ctxLocal.fillStyle = waveGrad;
+                ctxLocal.fill();
+            }
+            for (let i = 0; i < 90; i++) {
+                let x = Math.random() * W;
+                let y = H * 0.55 + Math.sin((t + i * 20) * 0.01) * 10;
+                ctxLocal.fillStyle = `rgba(255,255,255,${Math.random() * 0.7})`;
+                ctxLocal.beginPath();
+                ctxLocal.arc(x, y - Math.random() * 30, Math.random() * 2.2, 0, Math.PI * 2);
+                ctxLocal.fill();
+            }
+            ctxLocal.globalCompositeOperation = 'screen';
+            for (let i = 0; i < 4; i++) {
+                let y = H * (0.4 + i * 0.15);
+                ctxLocal.beginPath();
+                for (let x = 0; x <= W; x += 15) {
+                    let glow = Math.sin(x * 0.02 + t * 0.005 + i) * 10;
+                    ctxLocal.lineTo(x, y + glow);
+                }
+                ctxLocal.strokeStyle = 'rgba(255,255,255,0.12)';
+                ctxLocal.lineWidth = 3;
+                ctxLocal.stroke();
+            }
+            ctxLocal.restore();
+            requestAnimationFrame(() => draw(t + 16));
+        }
+        draw(0);
+        window.addEventListener('resize', () => fitCanvasToEl(canvas));
+    }
+
+    // ========== Hades ==========
+    function initHades(canvas) {
+        const ctx = fitCanvasToEl(canvas);
+        let particles = [];
+        function spawnParticle() {
+            particles.push({ x: Math.random() * canvas.width, y: canvas.height + 20, dx: (Math.random() - 0.5) * 1.2, dy: -2 - Math.random() * 2, r: 4 + Math.random() * 3 });
+        }
+        function frame() {
+            const ctxLocal = fitCanvasToEl(canvas);
+            ctxLocal.clearRect(0, 0, canvas.width, canvas.height);
+            if (Math.random() < 0.15) spawnParticle();
+            ctxLocal.fillStyle = 'rgba(255,90,0,0.15)';
+            ctxLocal.fillRect(0, 0, canvas.width, canvas.height);
+            ctxLocal.fillStyle = 'rgba(255,60,0,0.92)';
+            particles.forEach(p => {
+                ctxLocal.beginPath();
+                ctxLocal.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctxLocal.fill();
+                p.x += p.dx; p.y += p.dy; p.r *= 0.98;
+            });
+            particles = particles.filter(p => p.r > 0.5 && p.y + p.r > 0);
+            requestAnimationFrame(frame);
+        }
+        frame();
+        window.addEventListener('resize', () => fitCanvasToEl(canvas));
+    }
+
+    // ========== Athena ==========
+    function initAthena(canvas) {
+        const ctx = fitCanvasToEl(canvas);
+        let stars = [];
+        for (let i = 0; i < 80; i++) {
+            stars.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.5 + 0.6, alpha: Math.random() * 0.5 + 0.3 });
+        }
+        function frame() {
+            const ctxLocal = fitCanvasToEl(canvas);
+            ctxLocal.clearRect(0, 0, canvas.width, canvas.height);
+            // Glow background
+            const grad = ctxLocal.createRadialGradient(canvas.width / 2, canvas.height / 2, 0, canvas.width / 2, canvas.height / 2, canvas.width * 0.7);
+            grad.addColorStop(0, 'rgba(255,245,160,0.05)');
+            grad.addColorStop(1, 'rgba(0,0,0,0.0)');
+            ctxLocal.fillStyle = grad;
+            ctxLocal.fillRect(0, 0, canvas.width, canvas.height);
+            // Twinkling stars
+            stars.forEach(s => {
+                s.alpha += Math.random() * 0.02 - 0.01;
+                if (s.alpha < 0.2) s.alpha = 0.2;
+                if (s.alpha > 0.8) s.alpha = 0.8;
+                ctxLocal.fillStyle = `rgba(255,245,160,${s.alpha})`;
+                ctxLocal.beginPath();
+                ctxLocal.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctxLocal.fill();
+            });
+            // Symbolic overlay (owl/olive)
+            const t = Date.now() * 0.002;
+            ctxLocal.save();
+            ctxLocal.strokeStyle = 'rgba(255,245,180,0.12)';
+            ctxLocal.lineWidth = 2;
+            for (let i = 0; i < 6; i++) {
+                const cx = canvas.width * 0.5 + Math.sin(t + i) * canvas.width * 0.18;
+                const cy = canvas.height * 0.5 + Math.cos(t + i) * canvas.height * 0.12;
+                ctxLocal.beginPath();
+                ctxLocal.arc(cx, cy, 18 + Math.sin(t + i * 1.1) * 6, 0, Math.PI * 2);
+                ctxLocal.stroke();
+            }
+            ctxLocal.restore();
+            requestAnimationFrame(frame);
+        }
+        frame();
+        window.addEventListener('resize', () => fitCanvasToEl(canvas));
+    }
+
+    // Initialize all effect canvases
+    document.querySelectorAll('.card-link').forEach(card => {
+        const canvas = card.querySelector('canvas');
+        if (canvas) {
+            if (card.classList.contains('zeus')) initZeus(canvas);
+            else if (card.classList.contains('poseidon')) initPoseidon(canvas);
+            else if (card.classList.contains('hades')) initHades(canvas);
+            else if (card.classList.contains('athena')) initAthena(canvas);
+        }
+    });
+</script>
+</body>
+
+</html>
